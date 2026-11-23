@@ -21,7 +21,7 @@ function ci_test () {
   ./test/hotfix_260726_isstring_29.sh || return $?
 
   mkdir --parents -- dist
-  ci_multipack dist/debug_node_modules node_modules/ package*.json || return $?
+  ci_multipack {dist/debug_,}node_modules package*.json || return $?
   npm run build || return $?
   ( cd dist && ci_multipack all_dist_bundles anno-frontend.* ) || return $?
   npm test || return $?
