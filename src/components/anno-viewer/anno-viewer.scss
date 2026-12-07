@@ -4,15 +4,16 @@
     overflow-y: auto;
     resize: vertical;
     min-height: 5em;
+
+    &:before {
+      display: block; float: right;
+      font-size: smaller; margin-left: 0.5em; margin-bottom: 0.25em;
+      content: "[UI Debug Mode: +max-height +scroll]"; max-width: 50%;
+      text-align: center; color: darkgreen; background-color: lightgreen;
+    }
+    &:not([style]) { max-height: 10em; }
+    &[style] { overflow-y: scroll; }
   }
-  .media-body:before {
-    display: block; float: right;
-    font-size: smaller; margin-left: 0.5em; margin-bottom: 0.25em;
-    content: "[UI Debug Mode: +max-height +scroll]"; max-width: 50%;
-    text-align: center; color: darkgreen; background-color: lightgreen;
-  }
-  .media-body:not([style]) { max-height: 10em; }
-  .media-body[style] { overflow-y: scroll; }
 
 }
 
@@ -40,47 +41,46 @@
   }
 
   .meta-context-hints-box {
+    position: relative;
     font-size: small;
     line-height: 1.2;
     margin-bottom: 1em;
 
-    &,
-    & .meta-context-hint { position: relative; }
-    & .meta-context-hint { padding: 0.2em 0.5em; }
-
     & .icon { position: absolute; }
     & .pad { padding: 0 1.5em; }
 
+    & .meta-context-hint {
+      position: relative;
+      padding: 0.2em 0.5em;
 
-    & .meta-context-hint a.close {
-      display: block; float: right; visibility: hidden; font-size: inherit;
-    }
-    & .meta-context-hint:hover a.close {
-      visibility: visible;
-    }
-
-    & .meta-context-hint .pad a {
-      overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
-      color: inherit; display: inline; vertical-align: bottom;
-    }
-
-    & .meta-context-hint a.ellipsis { display: inline-block; max-width: 20em; }
-
-    & .meta-context-hint.multi-target-hint {
-      & .pad { padding-right: 0; }
-      .linkslist-area {
-        resize: vertical; overflow-y: scroll;
-        &:not([style]) { max-height: 8em; }
+      a.close {
+        display: block; float: right; visibility: hidden; font-size: inherit;
       }
-      ul.linkslist {
-        margin: 0.2em 0 0 0;
-        padding: 0 0 0 1.2em;
-        & li { margin: 0; padding: 0; }
-        & li a { display: block; max-width: unset; }
-      }
-    }
+      &:hover a.close { visibility: visible; }
 
-    & .meta-context-hint.anno-warning-outdated { background-color: peachpuff; }
+      .pad a {
+        overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+        color: inherit; display: inline; vertical-align: bottom;
+      }
+
+      a.ellipsis { display: inline-block; max-width: 20em; }
+
+      &.multi-target-hint {
+        .pad { padding-right: 0; }
+        .linkslist-area {
+          resize: vertical; overflow-y: scroll;
+          &:not([style]) { max-height: 8em; }
+        }
+        ul.linkslist {
+          margin: 0.2em 0 0 0;
+          padding: 0 0 0 1.2em;
+          & li { margin: 0; padding: 0; }
+          & li a { display: block; max-width: unset; }
+        }
+      }
+
+      &.anno-warning-outdated { background-color: peachpuff; }
+    }
   }
 
 
