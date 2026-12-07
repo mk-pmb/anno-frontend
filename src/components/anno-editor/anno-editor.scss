@@ -56,7 +56,7 @@
         border: 5px solid transparent;
       }
 
-      & > button {
+      > button {
         height: auto !important; /* <-- ATTN: [ubhd:168] Setting auto height
           would be too small for the `.dropdown button` in Waterfox 56.5.
           Thus the restriction to direct children. */

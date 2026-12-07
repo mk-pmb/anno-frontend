@@ -46,10 +46,10 @@
     line-height: 1.2;
     margin-bottom: 1em;
 
-    & .icon { position: absolute; }
-    & .pad { padding: 0 1.5em; }
+    .icon { position: absolute; }
+    .pad { padding: 0 1.5em; }
 
-    & .meta-context-hint {
+    .meta-context-hint {
       position: relative;
       padding: 0.2em 0.5em;
 
@@ -74,8 +74,8 @@
         ul.linkslist {
           margin: 0.2em 0 0 0;
           padding: 0 0 0 1.2em;
-          & li { margin: 0; padding: 0; }
-          & li a { display: block; max-width: unset; }
+          li { margin: 0; padding: 0; }
+          li a { display: block; max-width: unset; }
         }
       }
 
@@ -87,7 +87,7 @@
   span.relation-predicate { font-size: smaller; }
   span.relation-predicate:after { content: ":"; }
 
-  & > .panel-heading {
+  > .panel-heading {
     background: #e8e8e8;
     color: black;
   }
@@ -121,7 +121,7 @@
         border-right-width: 0 !important;
         padding-right: 0.5ex !important;
 
-        & > :last-child .list-sep { display: none; }
+        > :last-child .list-sep { display: none; }
       }
 
       /*
@@ -159,7 +159,7 @@
 
 
   &.annoeditor-highlight {
-    & > .panel-heading {
+    > .panel-heading {
       background: #990000;
       color: white;
     }
@@ -172,8 +172,8 @@
 
   &.annoviewer-purl-anno {
     /* & > .panel-heading { border-right: 0.5em solid navy; } */
-    & > .panel-body > .media > .media-body > h4 .purl-heading-pointer:before,
-    & > .panel-heading .purl-heading-pointer:before { content: "\261B  "; }
+    > .panel-body > .media > .media-body > h4 .purl-heading-pointer:before,
+    > .panel-heading .purl-heading-pointer:before { content: "\261B  "; }
   }
 
 
@@ -208,7 +208,7 @@
       font-size: 1em;
       flex-grow: 1;
 
-      & > a {
+      > a {
         display: block;
         padding: 10px 15px;
       }
@@ -220,12 +220,12 @@
 
     padding: 0 5px;
 
-    & .media-body {
+    .media-body {
 
       max-width: 100%; overflow: auto;
       padding: 5px;
 
-      & > h4 {
+      > h4 {
         margin-top: 3px;
         font-size: 14px;
         font-weight: 700;
