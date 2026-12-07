@@ -43,47 +43,45 @@
     font-size: small;
     line-height: 1.2;
     margin-bottom: 1em;
-  }
-  .meta-context-hints-box,
-  .meta-context-hints-box .meta-context-hint { position: relative; }
-  .meta-context-hints-box .meta-context-hint { padding: 0.2em 0.5em; }
 
-  .meta-context-hints-box .icon { position: absolute; }
-  .meta-context-hints-box .pad { padding: 0 1.5em; }
+    &,
+    & .meta-context-hint { position: relative; }
+    & .meta-context-hint { padding: 0.2em 0.5em; }
+
+    & .icon { position: absolute; }
+    & .pad { padding: 0 1.5em; }
 
 
-  .meta-context-hints-box .meta-context-hint a.close {
-    display: block; float: right; visibility: hidden; font-size: inherit;
-  }
-  .meta-context-hints-box .meta-context-hint:hover a.close {
-    visibility: visible;
-  }
-
-  .meta-context-hints-box .meta-context-hint .pad a {
-    overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
-    color: inherit; display: inline; vertical-align: bottom;
-  }
-
-  .meta-context-hints-box .meta-context-hint a.ellipsis {
-    display: inline-block; max-width: 20em;
-  }
-
-  .meta-context-hints-box .meta-context-hint.multi-target-hint {
-    & .pad { padding-right: 0; }
-    .linkslist-area {
-      resize: vertical; overflow-y: scroll;
-      &:not([style]) { max-height: 8em; }
+    & .meta-context-hint a.close {
+      display: block; float: right; visibility: hidden; font-size: inherit;
     }
-    ul.linkslist {
-      margin: 0.2em 0 0 0;
-      padding: 0 0 0 1.2em;
-      & li { margin: 0; padding: 0; }
-      & li a { display: block; max-width: unset; }
+    & .meta-context-hint:hover a.close {
+      visibility: visible;
     }
+
+    & .meta-context-hint .pad a {
+      overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+      color: inherit; display: inline; vertical-align: bottom;
+    }
+
+    & .meta-context-hint a.ellipsis { display: inline-block; max-width: 20em; }
+
+    & .meta-context-hint.multi-target-hint {
+      & .pad { padding-right: 0; }
+      .linkslist-area {
+        resize: vertical; overflow-y: scroll;
+        &:not([style]) { max-height: 8em; }
+      }
+      ul.linkslist {
+        margin: 0.2em 0 0 0;
+        padding: 0 0 0 1.2em;
+        & li { margin: 0; padding: 0; }
+        & li a { display: block; max-width: unset; }
+      }
+    }
+
+    & .meta-context-hint.anno-warning-outdated { background-color: peachpuff; }
   }
-
-  .meta-context-hint.anno-warning-outdated { background-color: peachpuff; }
-
 
 
   span.relation-predicate { font-size: smaller; }
