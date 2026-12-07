@@ -36,7 +36,7 @@
         <span v-show="approval.iconCls" :class="approval.iconCls"
           :title="approval.explain">{{ approval.iconText }}</span>
         <a v-if="annotation['ubhd:sourceUrl']"
-          class="anno-imported-from-source-url"
+          class="anno-imported-from-source-url ellipsis"
           :href="annotation['ubhd:sourceUrl']"
           target="_blank"
           @click.prevent
@@ -312,7 +312,7 @@
         <div class="icon"><i :class="'fa fa-' + mch.faIcon"></i></div>
         <div class="pad">
           <span class="intro">{{ mch.introText }}</span>
-          <a :href="mch.linkUrl" :target="mch.linkFrame"
+          <a :href="mch.linkUrl" :target="mch.linkFrame" class="ellipsis"
             >{{ mch.linkText || mch.linkUrl }}</a>
         </div><!-- /.pad -->
         <div style="clear: both;"></div>
