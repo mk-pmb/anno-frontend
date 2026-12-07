@@ -68,6 +68,20 @@
     display: inline-block; max-width: 20em;
   }
 
+  .meta-context-hints-box .meta-context-hint.multi-target-hint {
+    & .pad { padding-right: 0; }
+    .linkslist-area {
+      resize: vertical; overflow-y: scroll;
+      &:not([style]) { max-height: 8em; }
+    }
+    ul.linkslist {
+      margin: 0.2em 0 0 0;
+      padding: 0 0 0 1.2em;
+      & li { margin: 0; padding: 0; }
+      & li a { display: block; max-width: unset; }
+    }
+  }
+
   .meta-context-hint.anno-warning-outdated { background-color: peachpuff; }
 
 

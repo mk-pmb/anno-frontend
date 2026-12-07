@@ -312,8 +312,18 @@
         <div class="icon"><i :class="'fa fa-' + mch.faIcon"></i></div>
         <div class="pad">
           <span class="intro">{{ mch.introText }}</span>
-          <a :href="mch.linkUrl" :target="mch.linkFrame" class="ellipsis"
+          <a v-if="mch.linkUrl" :href="mch.linkUrl" :target="mch.linkFrame"
             >{{ mch.linkText || mch.linkUrl }}</a>
+          <div v-if="mch.linksList" class="linkslist-area">
+            <ul class="linkslist">
+              <li v-for="(tgt, tgtIdx) in mch.linksList"
+                :key="tgtIdx + ':' + tgt.url"
+                ><a :href="tgt.url" :target="mch.linkFrame" class="ellipsis"
+                  :title="tgt.title" rel="noopener noreferrer"
+                  >{{ tgt.title }}</a>
+              </li>
+            </ul>
+          </div>
         </div><!-- /.pad -->
         <div style="clear: both;"></div>
       </div><!-- /.align --></div><!-- /.meta-context-hint -->

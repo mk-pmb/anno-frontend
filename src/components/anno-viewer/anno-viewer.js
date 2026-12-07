@@ -633,13 +633,17 @@ module.exports = {
           || el.l10n('additional_subjects_hint', ''));
         if (!introText) { return; }
         introText = introText.replace(/@@nAdd@@/g, nAdd);
+        const linksList = editorTgtCategs.additional.map(function add(tgt) {
+          const url = el.findResourceUrl(tgt);
+          const title = ores(tgt['dc:title'] || tgt.title || url);
+          return { url, title };
+        });
         mch.push({
           cls: 'multi-target-hint',
           faIcon: 'share-alt',
           introText,
-          linkText: '[' + el.l10n('additional_subjects_show') + ']',
-          linkUrl: assembleVersionRelatedUrl(state, 'versionsButton', anno),
-          linkFrame: ores(state.additionalTargetsHintLinkFrame),
+          linksList,
+          linkFrame: orf(state.additionalTargetsHintLinkFrame),
         });
       }());
 
