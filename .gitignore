@@ -9,6 +9,7 @@
 # Auto-generated files
 /.nyc_output
 /node_modules
+/tmp.*
 
 
 
