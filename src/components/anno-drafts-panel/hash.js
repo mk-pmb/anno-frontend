@@ -2,11 +2,11 @@
 'use strict';
 /* eslint-disable global-require */
 
-const crc32 = require('lighter-crc32');
 const isStr = require('is-string');
 
+const strUtil = require('../../stringUtil.js');
 
-function padStart(pad, text) { return (pad + text).slice(-pad.length); }
+const weaklyHashString = strUtil.crc32hex8;
 
 
 const minusPartKeys = [
@@ -62,7 +62,7 @@ function weaklyHashAnnoDraft(text) {
     if (json === '{}') { return '0'; }
     return weaklyHashAnnoDraft(json);
   }
-  return padStart('00000000', crc32(text).toString(16));
+  return weaklyHashString(text);
 }
 
 
@@ -72,7 +72,7 @@ function weaklyHashUri(uri) {
     URIs. Failure means our users will see the draft in a wrong category.
     That's low enough risk to just use the same hash…
   */
-  return weaklyHashAnnoDraft(uri);
+  return weaklyHashString(uri);
   /*
     … and postpone consideration until it turns out to be an actual problem.
   */
