@@ -32,8 +32,17 @@ const vali = function validateEditorFields(editor, anno) {
 };
 
 
+const noProblem = Object.freeze({}); /* A token that can be used to void
+    linter complaints. Saves us some duplicate expressions or temporary
+    variables if the same expression would otherwise have to be repeated
+    as condition of an if statement. */
+
+
 
 Object.assign(vali, {
+
+  noProblem,
+
 
   collectProblemsList(editor, l10n, anno) {
     const problems = [];
@@ -52,6 +61,8 @@ Object.assign(vali, {
 
       function complain(idx, item, msgVoc, detail) {
         if (!msgVoc) { return; }
+        if (msgVoc === noProblem) { return; }
+        if (detail === noProblem) { return; }
         let trace = listName + ': #' + (idx + 1);
         const descr = (item['dc:title'] || item.value || '');
         if (descr) { trace += ' (' + JSON.stringify(descr) + ')'; }
@@ -61,7 +72,9 @@ Object.assign(vali, {
       }
 
       [].concat(items).forEach(function check(item, idx) {
-        func(item, complain.bind(null, idx, item), idx);
+        const bad = complain.bind(null, idx, item);
+        func(item, bad, idx);
+        bad('corrupt_data', item['ubhd:lintfail'] || noProblem);
       });
     }
 
