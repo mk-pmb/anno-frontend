@@ -74,7 +74,10 @@ const EX = {
           hostType: 'ubhd-anno-frontend',
           pluginName,
           displayLang: appCfg.language,
-          config: { ...pluginDef.config },
+          config: {
+            ...pluginDef.config,
+            editorTabTitle: tabTitle,
+          },
         },
         fallbackRequestHandler: plugTab.serveRpcRequest,
       };
