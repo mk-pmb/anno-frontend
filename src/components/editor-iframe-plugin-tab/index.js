@@ -128,9 +128,12 @@ const EX = {
     },
 
 
-    serveRpcRequest(params, details) {
+    serveRpcRequest(origParams, details) {
       const plugTab = this;
       const { method } = details;
+      const params = origParams && jsonDeepCopy(origParams); /*
+        Let Vue work on a copy of the param, to prevent Vue's proxification
+        from interfering with debugging of the upstream RPC channel. */
       if (method === 'readEditorAnno') {
         return jsonDeepCopy(plugTab.$store.state.editing);
       }
