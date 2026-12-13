@@ -399,6 +399,13 @@
                   {{ semtagBody.caption || semtagBody.url }}
                 </span>
               </a>
+              <span v-if="semtagBody.problem" class="
+                anno-editor-error
+                anno-error-annotation-problems
+                danger
+                "
+                :title="semtagBody.problem"
+                >&#x26A0;</span>
             </span>
           </div>
         </template>

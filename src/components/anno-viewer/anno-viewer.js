@@ -555,7 +555,8 @@ module.exports = {
         if (body.purpose !== purpose) { return; }
         const url = viewer.findResourceUrl(body);
         const caption = (body['dc:title'] || body.value || body.label || url);
-        return { ...body, caption, url };
+        const problem = ores(body['ubhd:lintfail']);
+        return { ...body, caption, url, problem };
       });
       return preparsed;
     },
