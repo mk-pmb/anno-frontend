@@ -387,17 +387,21 @@
           </ul>
         </template>
 
-        <div class="annoeditor-tags semantic-tags">
-          <a v-for="semtagBody in preparsePurposeTagBodies('classifying')"
-            :href="ifValidExternalUrl(semtagBody.url) || '#'"
-            :target="ifValidExternalUrl(semtagBody.url) && '_blank'"
-            :title="semtagBody.caption" rel="noopener noreferrer">
-            <span class="annoeditor-tag label label-primary">
-              <i class="fa fa-tag"></i>
-              {{ semtagBody.caption || semtagBody.url }}
+        <template v-for="semtagBodies in
+          [preparsePurposeTagBodies('classifying')]">
+          <div class="annoeditor-tags semantic-tags" v-if="semtagBodies.length">
+            <span v-for="semtagBody in semtagBodies" class="semtag">
+              <a :href="ifValidExternalUrl(semtagBody.url) || '#'"
+                :target="ifValidExternalUrl(semtagBody.url) && '_blank'"
+                :title="semtagBody.caption" rel="noopener noreferrer">
+                <span class="annoeditor-tag label label-primary">
+                  <i class="fa fa-tag"></i>
+                  {{ semtagBody.caption || semtagBody.url }}
+                </span>
+              </a>
             </span>
-          </a>
-        </div>
+          </div>
+        </template>
 
         <div class="custom-html-below-anno"
           v-html="getInjectedCustomHtml('below')"></div>
