@@ -3,13 +3,16 @@
 /* eslint-disable global-require */
 
 const loGet = require('lodash.get');
-const loSet = require('lodash.set');
 const sortedJson = require('safe-sortedjson');
 
 const eventBus = require('../../event-bus.js');
 
 // eslint-disable-next-line no-alert,no-undef
 function panic(msg) { window.alert(msg); }
+
+// eslint-disable-next-line no-param-reassign
+function setToplevelKey(o, k, v) { return o[k] = v; }
+
 
 module.exports = {
 
@@ -73,11 +76,16 @@ module.exports = {
       const exim = this;
       const { path, importEvent, importFunc } = exim;
       const inputJson = exim.$refs.txa.value;
+      if (/\W/.test(path)) {
+        throw new Error('importJson: Unsupported path'); /*
+          2026-12-14: Dropped lodash.set due to an unpatched old vulnerability.
+            Current debug panel doesn't use deep paths anyway. */
+      }
       try {
         const data = JSON.parse(inputJson);
         if (importEvent) { return eventBus.$emit(importEvent, data); }
         await exim.$store.commit('INJECTED_MUTATION', [function upd(state) {
-          return (importFunc || loSet)(state, path, data);
+          return (importFunc || setToplevelKey)(state, path, data);
         }]);
         panic('Imported into: ' + path);
       } catch (err) {
