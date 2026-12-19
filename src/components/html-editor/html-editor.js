@@ -76,12 +76,12 @@ module.exports = {
 
 
   methods: {
-    getUserHtml() { return this.$refs.quillWrapper.firstChild.innerHTML; },
+    getUserHtml() { return this.quillApi.getSemanticHTML(); },
 
     setUserHtml(html) {
       const ed = this;
       if (html === ed.getUserHtml()) { return; }
-      ed.quillApi.pasteHTML(html);
+      ed.quillApi.clipboard.dangerouslyPasteHTML(html);
       if (ed.onUserHtmlChanged) { ed.onUserHtmlChanged({ newHtml: html }); }
     },
 
