@@ -5,11 +5,10 @@ const webpack = require('webpack');
 const absPath = require('absdir')(module, '.');
 
 const addSourceMaps = false;
-const sourceMapOpts = addSourceMaps && {
-};
+const sourceMapOpts = (addSourceMaps && {
+  // none needed currently.
+});
 
-
-const cssLoaderOpts = { sourceMap: addSourceMaps };
 
 const audience = (process.env.WEBPACK_AUDIENCE || 'dev');
 
@@ -21,10 +20,9 @@ module.exports = {
     return audience;
   }()),
   devtool: false,
-  // node: {fs: 'empty'},
-  // target: 'node',
+  experiments: { css: true },
   plugins: [
-    addSourceMaps && new webpack.SourceMapDevToolPlugin(sourceMapOpts),
+    (addSourceMaps && new webpack.SourceMapDevToolPlugin(sourceMapOpts)),
   ].filter(Boolean),
   output: {
     path: absPath('dist'),
@@ -44,39 +42,21 @@ module.exports = {
     'semtonotes-utils': 'XrxUtils',
   },
   module: {
+    parser: {
+      'css/auto': { exportType: 'style' },
+    },
     rules: [
-      { test: /\.png$/i,
-        loader: 'url-loader',
-      },
-      { test: /\.svg$/i,
-        loader: 'url-loader',
-      },
-      { test: /\/src\/components\/\S+.html$/,
-        use: {
-          loader: 'html-loader',
-          options: {
-            attrs: 'img:src bootstrap-button:src',
-          },
-        },
-      },
+      { test: /\.(png|svg)$/i, type: 'asset' },
+      { test: /\/src\/components\/\S+\.html$/, type: 'asset/source' },
       { test: /\.js$/,
         exclude: /\/node_modules\//,
-        use: {
-          loader: 'babel-loader',
-          options: { cacheDirectory: true },
-        },
+        use: { loader: 'babel-loader', options: { cacheDirectory: true } },
       },
-      { test: { or: [
-          /\/node_modules\/quill\/\S+\.css$/,
-          /\/src\/components\/\S+\.(s?css|sass)$/,
-        ] },
-        use: [
-          // Order might be important here!
-          { loader: 'style-loader' },
-          { loader: 'css-loader', options: cssLoaderOpts },
-          { loader: 'sass-loader', options: cssLoaderOpts },
-        ],
-      },
+      { test: /\.s[ac]ss$/i, use: ['sass-loader'], type: 'css/auto' }, /*
+        Sass/SCSS still needs sass-loader as preprocessor; Webpack can
+        then handles the resulting plain CSS. Plain .css files (e.g.
+        quill/dist/quill.snow.css) are handled by webpack's built-in
+        /\.css$/i -> css/auto rule. */
     ],
   },
 };
